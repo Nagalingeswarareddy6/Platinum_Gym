@@ -126,15 +126,23 @@
     border-color: var(--color-border);
   }
 
+  html {
+    background: var(--background);
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 }
 
 html { scroll-behavior: smooth; }
 h1, h2, h3, .font-display { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; }
 body { font-family: var(--font-sans); }
+::selection { color: var(--primary-foreground); background: var(--primary); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 
 @utility text-gradient {
   background-image: var(--gradient-primary);
@@ -181,16 +189,31 @@ body { font-family: var(--font-sans); }
 }
 
 .glass {
-  background-color: color-mix(in oklab, var(--card) 72%, transparent);
+  background-color: color-mix(in oklab, var(--card) 84%, transparent);
   backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid color-mix(in oklab, var(--foreground) 9%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
 }
 
 .hero-scrim {
   background-image:
-    radial-gradient(120% 90% at 50% 0%, color-mix(in oklab, var(--background) 34%, transparent) 0%, transparent 62%),
-    linear-gradient(90deg, color-mix(in oklab, var(--background) 82%, transparent) 0%, color-mix(in oklab, var(--background) 46%, transparent) 58%, transparent 100%),
-    linear-gradient(180deg, color-mix(in oklab, var(--background) 78%, transparent) 0%, color-mix(in oklab, var(--background) 58%, transparent) 44%, var(--background) 96%);
+    radial-gradient(
+      90% 80% at 72% 38%,
+      transparent 0%,
+      color-mix(in oklab, var(--background) 20%, transparent) 72%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--background) 92%, transparent) 0%,
+      color-mix(in oklab, var(--background) 76%, transparent) 40%,
+      color-mix(in oklab, var(--background) 18%, transparent) 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--background) 46%, transparent) 0%,
+      transparent 24%,
+      color-mix(in oklab, var(--background) 18%, transparent) 70%,
+      var(--background) 100%
+    );
 }
 
 .band-scrim {
@@ -201,3 +224,20 @@ body { font-family: var(--font-sans); }
 
 .faq-item[open] .faq-marker { transform: rotate(45deg); }
 .faq-marker { transition: transform 0.2s ease; }
+
+@media (max-width: 640px) {
+  .hero-scrim {
+    background-image:
+      linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--background) 82%, transparent),
+        color-mix(in oklab, var(--background) 56%, transparent)
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--background) 36%, transparent) 0%,
+        color-mix(in oklab, var(--background) 24%, transparent) 46%,
+        var(--background) 100%
+      );
+  }
+}
